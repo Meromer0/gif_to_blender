@@ -1,15 +1,15 @@
-# Datos locales / personales
+# Local / personal data
 .env
 .claude/settings.local.json
 .mcp.json
 
-# Carpetas de trabajo y terceros
+# Working and third-party folders
 refs/
 poses/
 temp/
 blender-mcp/
 
-# Binarios
+# Binaries
 *.fbx
 *.FBX
 *.blend1

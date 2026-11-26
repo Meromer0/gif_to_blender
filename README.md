@@ -39,7 +39,7 @@ Right now the input is `.webp` / `.gif` sprite animations. Video is the next tar
 3. **Apply**: `python scripts/fix_pose.py refs/<name>.webp`. Applies the corrections, writes `poses/<name>.json` and redraws the frames to check them.
 4. **To 3D**: run `scripts/pose_to_blender.py` inside Blender. It lifts the 2D keypoints to 3D (depth from bone lengths, plus human range-of-motion and collision costs) and creates an action on the armature.
 
-The full process, the correction format and the 3D details are in [CLAUDE.md](CLAUDE.md). It is written in Spanish, and it doubles as the instructions Claude Code follows.
+The full process, the correction format and the 3D details are in [CLAUDE.md](CLAUDE.md), which doubles as the instructions Claude Code follows.
 
 ## Setup
 

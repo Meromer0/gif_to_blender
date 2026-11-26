@@ -1,6 +1,7 @@
 # Datos locales / personales
 .env
 .claude/settings.local.json
+.mcp.json
 
 # Carpetas de trabajo y terceros
 refs/

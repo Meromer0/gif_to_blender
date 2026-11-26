@@ -1,0 +1,96 @@
+{
+  "682": {
+    "inputs": {
+      "ckpt_name": "sdpose_wholebody_fp16.safetensors"
+    },
+    "class_type": "CheckpointLoaderSimple",
+    "_meta": {
+      "title": "Load Checkpoint",
+      "cnr_id": "comfy-core",
+      "ver": "0.15.0"
+    }
+  },
+  "683": {
+    "inputs": {
+      "resize_type": "scale longer dimension",
+      "resize_type.longer_size": 512,
+      "scale_method": "lanczos"
+    },
+    "class_type": "ResizeImageMaskNode",
+    "_meta": {
+      "title": "Resize Image/Mask",
+      "cnr_id": "comfy-core",
+      "ver": "0.15.0"
+    }
+  },
+  "684": {
+    "inputs": {
+      "batch_size": 16,
+      "model": [
+        "682",
+        0
+      ],
+      "vae": [
+        "682",
+        2
+      ],
+      "image": [
+        "683",
+        0
+      ]
+    },
+    "class_type": "SDPoseKeypointExtractor",
+    "_meta": {
+      "title": "SDPose Keypoint Extractor",
+      "cnr_id": "comfy-core",
+      "ver": "0.15.0"
+    }
+  },
+  "685": {
+    "inputs": {
+      "draw_body": true,
+      "draw_hands": true,
+      "draw_face": true,
+      "draw_feet": true,
+      "stick_width": 4,
+      "face_point_size": 2,
+      "score_threshold": 0.25,
+      "draw_head": true,
+      "keypoints": [
+        "684",
+        0
+      ]
+    },
+    "class_type": "SDPoseDrawKeypoints",
+    "_meta": {
+      "title": "SDPose Draw Keypoints",
+      "cnr_id": "comfy-core",
+      "ver": "0.15.0"
+    }
+  },
+  "690": {
+    "inputs": {
+      "images": [
+        "685",
+        0
+      ]
+    },
+    "class_type": "PreviewImage",
+    "_meta": {
+      "title": "Preview Image"
+    }
+  },
+  "691": {
+    "inputs": {
+      "filename_prefix": "Poses/SDPose",
+      "pose_kps": [
+        "684",
+        0
+      ]
+    },
+    "class_type": "SavePoseKpsAsJsonFile",
+    "_meta": {
+      "title": "Save Pose Keypoints"
+    }
+  }
+}

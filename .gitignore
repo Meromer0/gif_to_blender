@@ -1,0 +1,16 @@
+# Datos locales / personales
+.env
+.claude/settings.local.json
+
+# Carpetas de trabajo y terceros
+refs/
+poses/
+temp/
+blender-mcp/
+
+# Binarios
+*.fbx
+*.FBX
+*.blend1
+*.mcpb
+__pycache__/
